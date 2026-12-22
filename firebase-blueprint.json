@@ -1,0 +1,149 @@
+{
+  "entities": {
+    "VaultConfig": {
+      "title": "VaultConfig",
+      "description": "Configuration cryptographique du coffre-fort utilisateur (sel PBKDF2 et jeton de vérification chiffré AES-256-GCM).",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Identifiant Firebase Auth du propriétaire du coffre."
+        },
+        "saltBase64": {
+          "type": "string",
+          "description": "Sel aléatoire encodé en Base64 pour PBKDF2WithHmacSHA256."
+        },
+        "verifierCiphertext": {
+          "type": "string",
+          "description": "Jeton de vérification chiffré avec la clé dérivée du mot de passe maître."
+        },
+        "verifierIv": {
+          "type": "string",
+          "description": "Vecteur d'initialisation AES-GCM encodé en Base64 pour le jeton de vérification."
+        },
+        "iterations": {
+          "type": "integer",
+          "description": "Nombre d'itérations PBKDF2 (10000 à 1000000)."
+        },
+        "version": {
+          "type": "integer",
+          "description": "Version du schéma de chiffrement du coffre."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Horodatage serveur de création (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Horodatage serveur de dernière mise à jour (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "saltBase64",
+        "verifierCiphertext",
+        "verifierIv",
+        "iterations",
+        "version",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "VaultEntry": {
+      "title": "VaultEntry",
+      "description": "Identifiant stocké dans le coffre-fort avec mot de passe et notes chiffrés côté client en AES-256-GCM.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Identifiant Firebase Auth du propriétaire."
+        },
+        "title": {
+          "type": "string",
+          "description": "Nom du service ou du site web."
+        },
+        "username": {
+          "type": "string",
+          "description": "Adresse e-mail ou identifiant de connexion."
+        },
+        "websiteUrl": {
+          "type": "string",
+          "description": "URL optionnelle du service."
+        },
+        "category": {
+          "type": "string",
+          "enum": ["BANK", "SOCIAL", "WORK", "EMAIL", "SHOPPING", "OTHER"],
+          "description": "Catégorie d'organisation du mot de passe."
+        },
+        "encryptedPassword": {
+          "type": "string",
+          "description": "Mot de passe chiffré en AES-256-GCM encodé en Base64."
+        },
+        "passwordIv": {
+          "type": "string",
+          "description": "Vecteur d'initialisation AES-GCM encodé en Base64 pour le mot de passe."
+        },
+        "encryptedNotes": {
+          "type": "string",
+          "description": "Notes privées chiffrées en AES-256-GCM (optionnel)."
+        },
+        "notesIv": {
+          "type": "string",
+          "description": "Vecteur d'initialisation AES-GCM pour les notes (optionnel)."
+        },
+        "favorite": {
+          "type": "boolean",
+          "description": "Indique si l'identifiant est épinglé en favori."
+        },
+        "strengthScore": {
+          "type": "integer",
+          "description": "Score de robustesse du mot de passe entre 0 et 100."
+        },
+        "passwordHashTag": {
+          "type": "string",
+          "description": "Empreinte HMAC-SHA256 à clé secrète pour détecter les doublons sans exposer le mot de passe."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Horodatage serveur de création (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Horodatage serveur de modification (FieldValue.serverTimestamp())."
+        },
+        "passwordUpdatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Horodatage serveur du dernier changement de mot de passe (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "title",
+        "username",
+        "category",
+        "encryptedPassword",
+        "passwordIv",
+        "favorite",
+        "strengthScore",
+        "createdAt",
+        "updatedAt",
+        "passwordUpdatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/vault/{docId}": {
+      "schema": { "$ref": "#/entities/VaultConfig" },
+      "description": "Métadonnées cryptographiques du coffre-fort de l'utilisateur (document unique 'config')."
+    },
+    "/users/{userId}/entries/{entryId}": {
+      "schema": { "$ref": "#/entities/VaultEntry" },
+      "description": "Entrées chiffrées du coffre-fort appartenant exclusivement à l'utilisateur."
+    }
+  }
+}

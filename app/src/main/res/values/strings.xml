@@ -1,0 +1,31 @@
+<resources>
+    <string name="app_name">CléFort</string>
+    <string name="tagline">Votre coffre-fort chiffré AES-256</string>
+    <string name="nav_vault">Coffre</string>
+    <string name="nav_generator">Générateur</string>
+    <string name="nav_audit">Audit</string>
+    <string name="nav_settings">Réglages</string>
+    <string name="sign_in_google">Continuer avec Google</string>
+    <string name="sign_in_subtitle">Synchronisez vos identifiants chiffrés de bout en bout sur tous vos appareils.</string>
+    <string name="vault_setup_title">Créer votre mot de passe maître</string>
+    <string name="vault_unlock_title">Déverrouiller le coffre</string>
+    <string name="vault_lock_now">Verrouiller le coffre</string>
+    <string name="search_hint">Rechercher un site, e-mail, catégorie…</string>
+    <string name="add_credential">Nouvel identifiant</string>
+    <string name="edit_credential">Modifier l\'identifiant</string>
+    <string name="empty_vault_title">Votre coffre est vide</string>
+    <string name="empty_vault_subtitle">Ajoutez votre premier mot de passe pour le protéger avec le chiffrement AES-256-GCM.</string>
+    <string name="copied_snackbar">Copié dans le presse-papiers</string>
+    <string name="copied_with_clear">Copié • effacement automatique dans %1$d s</string>
+    <string name="saved_snackbar">Identifiant enregistré dans le coffre</string>
+    <string name="deleted_snackbar">Identifiant supprimé</string>
+    <string name="sign_out">Se déconnecter</string>
+    <string name="category_all">Tous</string>
+    <string name="category_favorites">Favoris</string>
+    <string name="category_bank">Banque</string>
+    <string name="category_social">Réseaux</string>
+    <string name="category_work">Travail</string>
+    <string name="category_email">E-mail</string>
+    <string name="category_shopping">Achats</string>
+    <string name="category_other">Autres</string>
+</resources>
